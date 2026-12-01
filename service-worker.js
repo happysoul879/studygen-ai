@@ -1,4 +1,4 @@
-const CACHE_NAME = "studygen-v1";
+const CACHE_NAME = "studygen-v2-hosted-ai";
 
 const APP_FILES = [
   "./",
