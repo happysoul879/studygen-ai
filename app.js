@@ -1,5 +1,4 @@
 
-import { loadLocalAI, askLocalAI, isWebGPUSupported, getAvailableModels } from "./js/ai-engine.js";
 import { saveConversation, loadConversation, clearConversation } from "./js/offline-storage.js";
 
 /* =====================================
@@ -18,7 +17,6 @@ const STORAGE = {
 };
 
 let currentPage = "dashboard";
-let aiReady = false;
 let quizQuestions = [];
 let quizIndex = 0;
 let quizScore = 0;
@@ -177,6 +175,9 @@ function updateConnection() {
 
   $("topConnectionText").textContent = online ? "Online" : "Offline";
   $("mobileStatus").style.color = online ? "#45d6a0" : "#ffb86b";
+  if ($("aiStatus")) $("aiStatus").textContent = online
+    ? "AI Tutor is ready when you are"
+    : "Offline — saved study tools are still available";
 }
 
 window.addEventListener("online", updateConnection);
@@ -668,108 +669,42 @@ async function restoreChat() {
   }
 }
 
-async function initializeModelList() {
-  try {
-    const models = getAvailableModels();
-
-    $("modelSelect").innerHTML = "";
-
-    if (!models.length) {
-      $("modelSelect").innerHTML =
-        '<option value="">No compatible small models found</option>';
-      return;
-    }
-
-    models.forEach(model => {
-      const option = document.createElement("option");
-      option.value = model;
-      option.textContent = model;
-      $("modelSelect").appendChild(option);
-    });
-  } catch (error) {
-    console.error(error);
-    $("modelSelect").innerHTML =
-      '<option value="">Unable to load models</option>';
-  }
+async function askHostedAI(messages) {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "The AI Tutor is temporarily unavailable.");
+  return data.reply || "I couldn't generate an answer. Please try again.";
 }
-
-async function startLocalAI() {
-  const model = $("modelSelect").value;
-
-  if (!model) {
-    alert("Please select an AI model first.");
-    return;
-  }
-
-  if (!isWebGPUSupported()) {
-    $("aiStatus").textContent = "WebGPU is unavailable in this browser.";
-    alert("Your browser does not currently provide WebGPU. Try an updated Chrome or Edge browser with hardware acceleration enabled.");
-    return;
-  }
-
-  const button = $("loadModelBtn");
-
-  button.disabled = true;
-  button.textContent = "Loading...";
-
-  $("modelProgressContainer").hidden = false;
-  $("aiStatus").textContent = "Downloading and preparing your local AI...";
-
-  try {
-    await loadLocalAI(model, progress => {
-      const percent = Math.round((progress.progress || 0) * 100);
-
-      $("modelProgressFill").style.width = `${percent}%`;
-      $("modelProgressPercent").textContent = `${percent}%`;
-      $("modelProgressText").textContent =
-        progress.text || "Preparing AI model...";
-    });
-
-    aiReady = true;
-    $("aiStatus").textContent = "Local AI is ready!";
-    button.textContent = "AI Ready";
-
-    $("modelProgressText").textContent = "Model loaded successfully";
-    $("modelProgressPercent").textContent = "100%";
-    $("modelProgressFill").style.width = "100%";
-
-    addActivity("Loaded local AI model");
-  } catch (error) {
-    console.error(error);
-
-    $("aiStatus").textContent = "Unable to load AI model.";
-    $("modelProgressText").textContent = error.message || "Model loading failed.";
-
-    button.disabled = false;
-    button.textContent = "Try again";
-
-    alert("AI model could not be loaded. Check the browser console and make sure your device supports WebGPU.");
-  }
-}
-
-$("loadModelBtn").addEventListener("click", startLocalAI);
 
 $("chatForm").addEventListener("submit", async event => {
   event.preventDefault();
-
   const message = $("chatInput").value.trim();
-
   if (!message) return;
 
-  if (!aiReady) {
-    alert("Please load your local AI model before sending a message.");
+  if (!navigator.onLine) {
+    addMessage("assistant", "You're currently offline. Your notes, planner, flashcards and saved study resources are still available. Reconnect to the internet to use the AI Tutor.");
     return;
   }
 
   $("chatInput").value = "";
   addMessage("user", message);
-
   $("typingIndicator").hidden = false;
   $("sendMessageBtn").disabled = true;
 
-  try {
-    const response = await askLocalAI(message);
+  const messages = Array.from($("chatMessages").querySelectorAll(".message"))
+    .map(item => ({
+      role: item.classList.contains("user-message") ? "user" : "assistant",
+      content: item.querySelector("p")?.textContent || ""
+    }))
+    .filter(item => item.content.trim())
+    .slice(-10);
 
+  try {
+    const response = await askHostedAI(messages);
     addMessage("assistant", response);
 
     const chats = Number(localStorage.getItem(STORAGE.chats) || 0) + 1;
@@ -785,11 +720,12 @@ $("chatForm").addEventListener("submit", async event => {
     updateDashboard();
     addActivity("Had an AI tutoring session");
   } catch (error) {
-    console.error(error);
-    addMessage("assistant", "I encountered a problem while generating a response. Please try again.");
+    console.error("AI Tutor error:", error);
+    addMessage("assistant", error.message || "I encountered a problem while generating a response. Please try again.");
   } finally {
     $("typingIndicator").hidden = true;
     $("sendMessageBtn").disabled = false;
+    $("chatInput").focus();
   }
 });
 
@@ -822,11 +758,6 @@ $("solveMathBtn").addEventListener("click", () => {
 
   if (!problem) {
     alert("Enter a mathematics problem first.");
-    return;
-  }
-
-  if (!aiReady) {
-    alert("Load your local AI model first to use the Math Solver.");
     return;
   }
 
@@ -883,12 +814,6 @@ async function initializeApp() {
   renderFlashcard();
 
   await restoreChat();
-  await initializeModelList();
-
-  if (!isWebGPUSupported()) {
-    $("aiStatus").textContent =
-      "WebGPU unavailable. Try Chrome or Edge.";
-  }
 
   // Register the offline service worker when hosted
   // by Vite or another secure local server.
