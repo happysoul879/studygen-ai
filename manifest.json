@@ -1,0 +1,12 @@
+{
+  "name": "STUDYGEN AI - Smart Learning Assistant",
+  "short_name": "STUDYGEN AI",
+  "description": "Your personal AI-powered learning assistant. Study, practise and learn anywhere.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "categories": ["education", "productivity", "utilities"]
+}
