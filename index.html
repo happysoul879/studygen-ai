@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+
+  <title>STUDYGEN AI — Smart Learning</title>
+
+  <meta name="description" content="Your personal AI-powered learning companion. Learn, study, practice and grow.">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- MOBILE HEADER -->
+  <header class="mobile-header">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <a href="#" class="brand">
+      <span class="brand-icon">S</span>
+      STUDYGEN <span>AI</span>
+    </a>
+    <div class="mobile-status" id="mobileStatus">●</div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand-area">
+      <div class="brand-logo">S</div>
+      <div class="brand-name">
+        STUDYGEN <span>AI</span>
+        <small>YOUR LEARNING SPACE</small>
+      </div>
+    </div>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="navigation">
+      <button class="nav-link active" data-page="dashboard">
+        <span>⌂</span> Dashboard
+      </button>
+
+      <button class="nav-link" data-page="chat">
+        <span>✧</span> AI Tutor
+        <small class="nav-tag">AI</small>
+      </button>
+
+      <button class="nav-link" data-page="notes">
+        <span>▤</span> My Notes
+      </button>
+
+      <button class="nav-link" data-page="quiz">
+        <span>▣</span> Quiz Center
+      </button>
+
+      <button class="nav-link" data-page="flashcards">
+        <span>▧</span> Flashcards
+      </button>
+
+      <button class="nav-link" data-page="math">
+        <span>∑</span> Math Solver
+      </button>
+
+      <button class="nav-link" data-page="library">
+        <span>▥</span> Study Library
+      </button>
+
+      <div class="sidebar-label">PERSONAL</div>
+
+      <button class="nav-link" data-page="planner">
+        <span>▦</span> Study Planner
+      </button>
+
+      <button class="nav-link" data-page="progress">
+        <span>◷</span> My Progress
+      </button>
+
+      <button class="nav-link" data-page="settings">
+        <span>⚙</span> Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="offline-card">
+        <div class="offline-icon">◉</div>
+        <div>
+          <strong id="connectionText">Checking connection...</strong>
+          <small id="connectionSubtext">Please wait</small>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">S</div>
+        <div class="profile-info">
+          <strong>Student</strong>
+          <small>Free learner</small>
+        </div>
+        <button class="profile-menu" aria-label="Profile options">•••</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">STUDYGEN AI / <span id="breadcrumbPage">DASHBOARD</span></div>
+        <h2 id="pageHeading">Dashboard</h2>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="topbar-status">
+          <span class="status-dot"></span>
+          <span id="topConnectionText">Checking...</span>
+        </div>
+        <button class="notification-btn" title="Notifications">♧</button>
+        <div class="top-avatar">S</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+
+      <div class="welcome-banner">
+        <div class="welcome-content">
+          <span class="eyebrow">YOUR SMART LEARNING COMPANION</span>
+          <h1>Learn smarter.<br><span>Achieve more.</span></h1>
+          <p>Your personal learning space is ready. What would you like to study today?</p>
+
+          <button class="primary-btn" data-go="chat">
+            Start learning with AI <span>→</span>
+          </button>
+        </div>
+
+        <div class="welcome-decoration">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="ai-symbol">✧</div>
+          <div class="floating-card">✦ AI POWERED</div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h3>Your learning overview</h3>
+          <p>Keep track of your study activities.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon cyan">▤</div>
+          <span>Study notes</span>
+          <strong id="notesCount">0</strong>
+          <small>Saved notes</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">✧</div>
+          <span>AI conversations</span>
+          <strong id="chatCount">0</strong>
+          <small>Learning sessions</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">▣</div>
+          <span>Quizzes completed</span>
+          <strong id="quizCount">0</strong>
+          <small>Practice sessions</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">◷</div>
+          <span>Study streak</span>
+          <strong id="streakCount">0</strong>
+          <small>Days in a row</small>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h3>Explore your workspace</h3>
+          <p>Everything you need to make learning easier.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+
+        <button class="feature-card" data-go="chat">
+          <div class="feature-icon cyan">✧</div>
+          <h3>AI Tutor</h3>
+          <p>Ask questions and get explanations from your AI learning assistant.</p>
+          <span>Open tutor →</span>
+        </button>
+
+        <button class="feature-card" data-go="notes">
+          <div class="feature-icon purple">▤</div>
+          <h3>Smart Notes</h3>
+          <p>Write, organize and save your important study notes.</p>
+          <span>Open notes →</span>
+        </button>
+
+        <button class="feature-card" data-go="quiz">
+          <div class="feature-icon orange">▣</div>
+          <h3>Quiz Center</h3>
+          <p>Test your knowledge and challenge yourself with questions.</p>
+          <span>Take a quiz →</span>
+        </button>
+
+        <button class="feature-card" data-go="flashcards">
+          <div class="feature-icon green">▧</div>
+          <h3>Flashcards</h3>
+          <p>Remember important information using study flashcards.</p>
+          <span>Study cards →</span>
+        </button>
+
+        <button class="feature-card" data-go="math">
+          <div class="feature-icon blue">∑</div>
+          <h3>Math Solver</h3>
+          <p>Work through mathematical problems step by step.</p>
+          <span>Solve problems →</span>
+        </button>
+
+        <button class="feature-card" data-go="planner">
+          <div class="feature-icon pink">▦</div>
+          <h3>Study Planner</h3>
+          <p>Organize your subjects, goals and daily study schedule.</p>
+          <span>Plan studies →</span>
+        </button>
+
+      </div>
+
+      <div class="bottom-dashboard-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Recent activity</h3>
+              <p>Your latest learning activities.</p>
+            </div>
+          </div>
+          <div id="recentActivity" class="empty-state">
+            <span>✧</span>
+            <p>Your learning activity will appear here.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Quick study tip</h3>
+              <p>A little progress every day matters.</p>
+            </div>
+          </div>
+          <div class="study-tip">
+            <span>💡</span>
+            <h4>Try the 25-minute rule</h4>
+            <p>Focus on one subject for 25 minutes, take a short break, and repeat. Consistency builds knowledge.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- AI TUTOR -->
+    <section class="page" id="page-chat">
+
+      <div class="chat-layout">
+
+        <div class="chat-main">
+
+          <div class="ai-welcome">
+            <div class="ai-welcome-icon">✧</div>
+            <div>
+              <h3>Meet your AI Tutor</h3>
+              <p>Ask questions, understand difficult topics and learn at your own pace.</p>
+            </div>
+          </div>
+
+          <div class="model-panel">
+            <div>
+              <strong>Local AI engine</strong>
+              <small id="aiStatus">AI model not loaded</small>
+            </div>
+
+            <div class="model-controls">
+              <select id="modelSelect" aria-label="Choose AI model">
+                <option value="">Loading available models...</option>
+              </select>
+              <button class="secondary-btn" id="loadModelBtn">Load AI</button>
+            </div>
+          </div>
+
+          <div class="model-progress-container" id="modelProgressContainer" hidden>
+            <div class="progress-info">
+              <span id="modelProgressText">Preparing AI model...</span>
+              <span id="modelProgressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="modelProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="assistant-message message">
+              <div class="message-avatar">✧</div>
+              <div class="message-content">
+                <strong>STUDYGEN AI</strong>
+                <p>Hello! I'm your personal study assistant. What subject or topic would you like us to explore today?</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="typing-indicator" id="typingIndicator" hidden>
+            STUDYGEN AI is thinking...
+          </div>
+
+          <div class="suggestion-list">
+            <button class="suggestion-btn" data-prompt="Explain HTML to me like a beginner.">Explain HTML</button>
+            <button class="suggestion-btn" data-prompt="Give me five practice questions about mathematics.">Practice maths</button>
+            <button class="suggestion-btn" data-prompt="Help me create a study plan for this week.">Create study plan</button>
+          </div>
+
+          <form class="chat-input-area" id="chatForm">
+            <textarea id="chatInput" placeholder="Ask your AI Tutor anything..." rows="1"></textarea>
+            <button type="submit" id="sendMessageBtn" aria-label="Send message">➤</button>
+          </form>
+
+          <div class="chat-footer">
+            <span>AI responses may contain mistakes. Always verify important information.</span>
+            <button id="clearChatBtn">Clear conversation</button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="page" id="page-notes">
+      <div class="section-heading">
+        <div>
+          <h3>My study notes</h3>
+          <p>Create and organize your personal learning notes.</p>
+        </div>
+        <button class="primary-btn" id="newNoteBtn">+ New note</button>
+      </div>
+
+      <div class="note-editor panel" id="noteEditor" hidden>
+        <input id="noteTitle" placeholder="Note title">
+        <textarea id="noteContent" placeholder="Write your study notes here..." rows="7"></textarea>
+        <div class="editor-actions">
+          <button class="secondary-btn" id="cancelNoteBtn">Cancel</button>
+          <button class="primary-btn" id="saveNoteBtn">Save note</button>
+        </div>
+      </div>
+
+      <div class="notes-grid" id="notesGrid">
+        <div class="empty-state">
+          <span>▤</span>
+          <p>You haven't created any notes yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="page" id="page-quiz">
+      <div class="section-heading">
+        <div>
+          <h3>Quiz Center</h3>
+          <p>Challenge yourself and test what you know.</p>
+        </div>
+      </div>
+
+      <div class="panel quiz-panel">
+        <div class="feature-icon orange">▣</div>
+        <h2>Ready to test your knowledge?</h2>
+        <p>Choose a subject and practice with interactive questions.</p>
+
+        <select id="quizSubject">
+          <option value="General Knowledge">General Knowledge</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="English">English</option>
+          <option value="Science">Science</option>
+        </select>
+
+        <button class="primary-btn" id="startQuizBtn">Start quiz →</button>
+
+        <div id="quizArea" hidden>
+          <div class="quiz-progress" id="quizProgress"></div>
+          <h3 id="quizQuestion"></h3>
+          <div id="quizOptions" class="quiz-options"></div>
+          <button class="primary-btn" id="nextQuestionBtn" disabled>Next question →</button>
+        </div>
+
+        <div id="quizResult" hidden></div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="page" id="page-flashcards">
+      <div class="section-heading">
+        <div>
+          <h3>Flashcards</h3>
+          <p>Improve your memory with active recall.</p>
+        </div>
+      </div>
+
+      <div class="panel flashcard-panel">
+        <div class="flashcard" id="flashcard">
+          <span id="flashcardLabel">QUESTION</span>
+          <h2 id="flashcardText">What would you like to learn today?</h2>
+          <small>Click the card to reveal the answer</small>
+        </div>
+
+        <div class="flashcard-actions">
+          <button class="secondary-btn" id="previousCardBtn">← Previous</button>
+          <button class="primary-btn" id="flipCardBtn">Reveal answer</button>
+          <button class="secondary-btn" id="nextCardBtn">Next →</button>
+        </div>
+
+        <div class="flashcard-counter" id="flashcardCounter">Card 1</div>
+      </div>
+    </section>
+
+    <!-- MATH SOLVER -->
+    <section class="page" id="page-math">
+      <div class="section-heading">
+        <div>
+          <h3>Math Solver</h3>
+          <p>Get help understanding mathematical problems.</p>
+        </div>
+      </div>
+
+      <div class="panel math-panel">
+        <div class="feature-icon blue">∑</div>
+        <h3>What mathematics problem are you solving?</h3>
+        <textarea id="mathInput" placeholder="Example: Solve 2x + 5 = 15" rows="4"></textarea>
+        <button class="primary-btn" id="solveMathBtn">Ask AI to solve →</button>
+        <div id="mathResult" class="math-result" hidden></div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section class="page" id="page-library">
+      <div class="section-heading">
+        <div>
+          <h3>Study Library</h3>
+          <p>Keep your learning resources organized.</p>
+        </div>
+      </div>
+
+      <div class="panel library-panel">
+        <div class="feature-icon cyan">▥</div>
+        <h3>Your personal resource library</h3>
+        <p>Save useful study resources and access them from your workspace.</p>
+        <label class="file-upload-btn">
+          + Add a resource
+          <input type="file" id="libraryFileInput" hidden>
+        </label>
+        <div id="libraryList" class="library-list">
+          <div class="empty-state">No resources added yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="page" id="page-planner">
+      <div class="section-heading">
+        <div>
+          <h3>Study Planner</h3>
+          <p>Plan your tasks and stay consistent.</p>
+        </div>
+      </div>
+
+      <div class="panel planner-panel">
+        <h3>Add a study task</h3>
+        <form id="plannerForm">
+          <input id="plannerTask" placeholder="What do you want to study?" required>
+          <input id="plannerDate" type="date">
+          <button class="primary-btn" type="submit">Add task</button>
+        </form>
+        <div id="plannerList" class="planner-list">
+          <div class="empty-state">Your study tasks will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="page" id="page-progress">
+      <div class="section-heading">
+        <div>
+          <h3>My Progress</h3>
+          <p>See how your learning journey is developing.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon cyan">▤</div>
+          <span>Notes created</span>
+          <strong id="progressNotes">0</strong>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">✧</div>
+          <span>AI sessions</span>
+          <strong id="progressChats">0</strong>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">▣</div>
+          <span>Quizzes taken</span>
+          <strong id="progressQuizzes">0</strong>
+        </div>
+      </div>
+
+      <div class="panel progress-panel">
+        <h3>Your learning journey</h3>
+        <p>Keep learning and your progress will appear here.</p>
+        <div id="progressSummary"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="section-heading">
+        <div>
+          <h3>Settings</h3>
+          <p>Manage your STUDYGEN AI experience.</p>
+        </div>
+      </div>
+
+      <div class="panel settings-panel">
+        <div class="setting-row">
+          <div>
+            <strong>Application</strong>
+            <p>STUDYGEN AI version 1.0</p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Offline mode</strong>
+            <p>Use saved learning resources without an internet connection.</p>
+          </div>
+          <span class="setting-badge">Supported</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Local AI</strong>
+            <p>Run supported AI models directly in your browser.</p>
+          </div>
+          <span class="setting-badge">WebGPU</span>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Clear study data</strong>
+            <p>Remove your locally saved application data.</p>
+          </div>
+          <button class="danger-btn" id="clearDataBtn">Clear data</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>STUDYGEN AI</span>
+      <span>Learn • Practice • Grow</span>
+    </footer>
+
+  </main>
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
